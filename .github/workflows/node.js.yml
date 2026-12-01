@@ -21,3 +21,6 @@ jobs:
         uses: grafana/run-k6-action@v1.4.0
         with:
           path: src/tests
+          # Falha o job assim que um threshold for violado
+          # (p(90) < 6800ms e menos de 25% de erros)
+          fail-fast: true

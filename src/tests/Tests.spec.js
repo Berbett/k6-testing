@@ -9,15 +9,20 @@ export const getPostsDuration = new Trend('get_posts', true);
 export const RateContentOK = new Rate('content_OK');
 
 export const options = {
+  // Pipeline deve falhar quando qualquer threshold abaixo for violado
   thresholds: {
-    http_req_failed: ['rate<0.30'],
-    get_posts: ['p(95)<800'],
-    content_OK: ['rate>0.95']
+    get_posts: ['p(90)<6800'],
+    http_req_failed: ['rate<0.25'],
+    content_OK: ['rate>0.75']
   },
+  // Rampa de 3min30s (210s): inicia em 7 VUs e chega ao pico de 92 VUs
+  startVUs: 7,
   stages: [
-    { duration: '10s', target: 5 },
-    { duration: '20s', target: 10 },
-    { duration: '10s', target: 0 }
+    { duration: '40s', target: 30 },
+    { duration: '50s', target: 60 },
+    { duration: '50s', target: 92 },
+    { duration: '40s', target: 92 },
+    { duration: '30s', target: 0 }
   ]
 };
 
